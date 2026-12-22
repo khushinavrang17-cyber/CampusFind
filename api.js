@@ -65,7 +65,7 @@ export const searchItems = async (text) => {
   if (q === '') return getItems();
   const pattern = `%${q}%`;
   const params = new URLSearchParams();
-  params.set('or', `(title.ilike.${encodeURIComponent(pattern)},location.ilike.${encodeURIComponent(pattern)})`);
+  params.set('or', `(title.ilike.${pattern},location.ilike.${pattern})`);
   params.set('order', 'created_at.desc');
   const res = await fetch(`${REST}?${params}`, {
     headers: headers(),
