@@ -12,6 +12,42 @@
     <p class="subtitle">College Lost &amp; Found</p>
   </header>
   <main>
+    <section class="form-section">
+      <h2>Post an Item</h2>
+      <p id="formStatus" class="form-status"></p>
+      <form id="postForm" novalidate>
+        <label>
+          Title <span class="required">*</span>
+          <input type="text" name="title" required>
+        </label>
+        <label>
+          Type <span class="required">*</span>
+          <select name="type" required>
+            <option value="">-- lost or found --</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+        </label>
+        <label>
+          Location <span class="required">*</span>
+          <input type="text" name="location" required>
+        </label>
+        <label>
+          Date <span class="required">*</span>
+          <input type="date" name="date" required>
+        </label>
+        <label>
+          Contact <span class="required">*</span>
+          <input type="text" name="contact" required placeholder="name@example.com or 98000-00000">
+          <p class="field-note">Contact info is visible to everyone — use fake details while testing.</p>
+        </label>
+        <label>
+          Description
+          <textarea name="description"></textarea>
+        </label>
+        <button type="submit" id="postBtn">Post Item</button>
+      </form>
+    </section>
     <section class="items-section">
       <div class="section-header">
         <h2>Recent Items</h2>

@@ -121,3 +121,82 @@ button:disabled {
     max-width: 600px;
   }
 }
+
+.form-section {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.form-section h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.form-status {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  min-height: 1.2em;
+}
+
+.form-status.error {
+  color: #d93025;
+}
+
+.form-status.success {
+  color: #1a73e8;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+label .required {
+  color: #d93025;
+}
+
+input,
+select,
+textarea {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #0f62fe;
+}
+
+.field-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #777;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+button[type="submit"] {
+  margin-top: 4px;
+  padding: 10px;
+  font-size: 1rem;
+}
