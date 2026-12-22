@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFind - College Lost & Found</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>CampusFind</h1>
+    <p class="subtitle">College Lost &amp; Found</p>
+  </header>
+  <main>
+    <section class="form-section">
+      <h2>Post an Item</h2>
+      <p id="formStatus" class="form-status"></p>
+      <form id="postForm" novalidate>
+        <label>
+          Title <span class="required">*</span>
+          <input type="text" name="title" required>
+        </label>
+        <label>
+          Type <span class="required">*</span>
+          <select name="type" required>
+            <option value="">-- lost or found --</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+        </label>
+        <label>
+          Location <span class="required">*</span>
+          <input type="text" name="location" required>
+        </label>
+        <label>
+          Date <span class="required">*</span>
+          <input type="date" name="date" required>
+        </label>
+        <label>
+          Contact <span class="required">*</span>
+          <input type="text" name="contact" required placeholder="name@example.com or 98000-00000">
+          <p class="field-note">Contact info is visible to everyone — use fake details while testing.</p>
+        </label>
+        <label>
+          Description
+          <textarea name="description"></textarea>
+        </label>
+        <button type="submit" id="postBtn">Post Item</button>
+      </form>
+    </section>
+    <section class="items-section">
+      <div class="section-header">
+        <h2>Recent Items</h2>
+        <button type="button" id="refreshBtn">Refresh</button>
+      </div>
+      <form id="searchForm" class="search-form" novalidate>
+        <label for="searchInput">Search by title or location</label>
+        <input type="search" id="searchInput" name="q" placeholder="Search by title or location..." aria-label="Search by title or location">
+        <div class="search-actions">
+          <button type="submit" id="searchBtn">Search</button>
+          <button type="button" id="clearBtn" class="clear-btn" hidden>Clear</button>
+        </div>
+      </form>
+      <p id="status" class="status"></p>
+      <div id="itemList" class="item-list"></div>
+    </section>
+  </main>
+  <script type="module" src="ui.js"></script>
+</body>
+</html>
