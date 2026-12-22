@@ -53,6 +53,14 @@
         <h2>Recent Items</h2>
         <button type="button" id="refreshBtn">Refresh</button>
       </div>
+      <form id="searchForm" class="search-form" novalidate>
+        <label for="searchInput">Search by title or location</label>
+        <input type="search" id="searchInput" name="q" placeholder="Search by title or location..." aria-label="Search by title or location">
+        <div class="search-actions">
+          <button type="submit" id="searchBtn">Search</button>
+          <button type="button" id="clearBtn" class="clear-btn" hidden>Clear</button>
+        </div>
+      </form>
       <p id="status" class="status"></p>
       <div id="itemList" class="item-list"></div>
     </section>

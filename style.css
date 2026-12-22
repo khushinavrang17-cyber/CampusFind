@@ -200,3 +200,71 @@ button[type="submit"] {
   padding: 10px;
   font-size: 1rem;
 }
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-form label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.search-form input[type="search"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.search-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.search-actions button {
+  flex: 1;
+}
+
+.clear-btn {
+  background: #666;
+}
+
+@media (min-width: 481px) {
+  main {
+    max-width: 600px;
+  }
+
+  .search-form {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-form label {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #333;
+    white-space: nowrap;
+  }
+
+  .search-form input[type="search"] {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-actions {
+    margin-top: 0;
+  }
+
+  .search-actions button {
+    flex: 0 0 auto;
+  }
+}

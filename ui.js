@@ -1,14 +1,20 @@
-import { getItems, addItem } from "./api.js";
+import { getItems, addItem, searchItems } from "./api.js";
 
 const itemList = document.getElementById("itemList");
 const status = document.getElementById("status");
 const refreshBtn = document.getElementById("refreshBtn");
+const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const clearBtn = document.getElementById("clearBtn");
 const postForm = document.getElementById("postForm");
 const postBtn = document.getElementById("postBtn");
 const formStatus = document.getElementById("formStatus");
 
 let loading = false;
 let posting = false;
+let requestId = 0;
+let activeQuery = "";
 
 function setStatus(text) {
   status.textContent = text;
@@ -62,13 +68,21 @@ function createCard(item) {
   return card;
 }
 
-function renderItems(items) {
+function renderItemResults(items) {
   itemList.textContent = "";
   if (items.length === 0) {
-    setStatus("No items found.");
+    if (activeQuery) {
+      setStatus('No items found for "' + activeQuery + '".');
+    } else {
+      setStatus("No items found.");
+    }
     return;
   }
-  setStatus(items.length + " item" + (items.length !== 1 ? "s" : ""));
+  if (activeQuery) {
+    setStatus("Showing " + items.length + " result(s) for \"" + activeQuery + "\"");
+  } else {
+    setStatus(items.length + " item" + (items.length !== 1 ? "s" : ""));
+  }
   for (const item of items) {
     itemList.appendChild(createCard(item));
   }
@@ -84,22 +98,59 @@ function prependItem(item) {
   }
 }
 
-async function loadItems() {
+function updateClearButton() {
+  const hasText = (searchInput.value || "").trim().length > 0;
+  clearBtn.hidden = !(hasText || activeQuery.length > 0);
+}
+
+async function fetchItems(useSearch) {
   if (loading) return;
+  requestId++;
+  const currentId = requestId;
   loading = true;
   refreshBtn.disabled = true;
-  setStatus("Loading...");
+  searchBtn.disabled = true;
+  setStatus(activeQuery ? "Searching items..." : "Loading...");
   itemList.textContent = "";
   try {
-    const items = await getItems();
-    renderItems(items);
+    const items = useSearch ? await searchItems(activeQuery) : await getItems();
+    if (currentId !== requestId) return;
+    renderItemResults(items);
   } catch (err) {
+    if (currentId !== requestId) return;
     setStatus("Error: " + (err && err.message ? err.message : "Unable to load items."));
   } finally {
-    loading = false;
-    refreshBtn.disabled = false;
+    if (currentId === requestId) {
+      loading = false;
+      refreshBtn.disabled = false;
+      searchBtn.disabled = false;
+    }
   }
 }
+
+function resetForm() {
+  postForm.reset();
+  postForm.elements["date"].value = todayLocalISO();
+  setFormStatus("", "");
+}
+
+searchForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  activeQuery = (searchInput.value || "").trim();
+  updateClearButton();
+  fetchItems(true);
+});
+
+clearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  activeQuery = "";
+  updateClearButton();
+  fetchItems(false);
+});
+
+refreshBtn.addEventListener("click", () => {
+  fetchItems(!!activeQuery);
+});
 
 function readFormData() {
   const formData = new FormData(postForm);
@@ -114,21 +165,11 @@ function readFormData() {
 
 function validateForm(data) {
   if (!data.title) return "Title is required.";
-  if (typeAllowed(data.type) === false) return "Type must be 'lost' or 'found'.";
+  if (data.type !== "lost" && data.type !== "found") return "Type must be 'lost' or 'found'.";
   if (!data.location) return "Location is required.";
   if (!data.date) return "Date is required.";
   if (!data.contact) return "Contact is required.";
   return null;
-}
-
-function typeAllowed(value) {
-  return value === "lost" || value === "found";
-}
-
-function resetForm() {
-  postForm.reset();
-  postForm.elements["date"].value = todayLocalISO();
-  setFormStatus("", "");
 }
 
 postForm.addEventListener("submit", async (event) => {
@@ -157,8 +198,18 @@ postForm.addEventListener("submit", async (event) => {
       contact: data.contact,
     });
     setFormStatus("Item posted successfully!", "success");
-    prependItem(saved);
     resetForm();
+    if (activeQuery) {
+      searchInput.value = "";
+      activeQuery = "";
+      updateClearButton();
+      const items = await getItems();
+      const filtered = items.filter((i) => i.id !== saved.id);
+      filtered.unshift(saved);
+      renderItemResults(filtered);
+    } else {
+      prependItem(saved);
+    }
   } catch (err) {
     setFormStatus("Error: " + (err && err.message ? err.message : "Unable to post item."), "error");
   } finally {
@@ -168,6 +219,6 @@ postForm.addEventListener("submit", async (event) => {
   }
 });
 
-refreshBtn.addEventListener("click", loadItems);
 resetForm();
-loadItems();
+updateClearButton();
+fetchItems(false);
